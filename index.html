@@ -1,0 +1,948 @@
+<!DOCTYPE html><html lang="id" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BayarKita — Pembayaran Tagihan &amp; Pengisian Pulsa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#4A6864',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C573A',
+        'light-on-tertiary-container': '#FFE5DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#304E4B',
+        'dark-on-secondary-container': '#9EBFBA',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#9C573A',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006A63',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <!-- Library eksternal via CDN untuk QRIS, PDF Struk, dan Statistik Pengeluaran -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <!-- Root App Shell (min-h-screen wajib untuk srcdoc iframe) -->
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Navigasi Desktop -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-10 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface block leading-tight">BayarKita</span>
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Multi-Layanan &amp; Top-Up</span>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Utama (SPA) -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-nav="dashboard" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Beranda</span>
+          </button>
+          <button type="button" data-nav="tagihan" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Bayar Tagihan</span>
+          </button>
+          <button type="button" data-nav="spp" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Biaya Kuliah / SPP</span>
+          </button>
+          <button type="button" data-nav="pulsa" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-lg">Isi Pulsa &amp; Paket</span>
+          </button>
+          <button type="button" data-nav="riwayat" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Riwayat Transaksi</span>
+          </button>
+          <div class="my-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+          <button type="button" data-nav="bantuan" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Bantuan &amp; FAQ</span>
+          </button>
+          <button type="button" data-nav="profil" class="nav-btn flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-left font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profil Akun</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Info Mode Simulasi -->
+      <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-xs mb-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mode Simulasi Aktif</span>
+        </div>
+        <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Semua transaksi tersimpan lokal di peramban tanpa uang sungguhan.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Mobile Menu Toggle -->
+          <button id="btn-mobile-menu" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Beranda BayarKita</h1>
+            <p id="page-subtitle" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hidden sm:block">Ringkasan saldo simulasi dan akses cepat layanan pembayaran</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Dark/Light Mode Toggle -->
+          <button id="btn-theme-toggle" type="button" aria-label="Ganti tema terang atau gelap" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" data-design-text-token="label-md" class="hidden sm:inline">Mode Gelap</span>
+          </button>
+
+          <!-- User Chip -->
+          <button type="button" data-nav="profil" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+            <span id="header-user-name" data-design-text-token="label-md">Raka Pratama</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Nav (hanya muncul di layar < lg) -->
+      <nav aria-label="Navigasi Mobile" class="lg:hidden flex items-center gap-gutter-xs overflow-x-auto px-gutter-md py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <button type="button" data-nav="dashboard" class="nav-btn-mobile shrink-0 px-gutter-md py-2 rounded-full font-label text-label-md">Beranda</button>
+        <button type="button" data-nav="tagihan" class="nav-btn-mobile shrink-0 px-gutter-md py-2 rounded-full font-label text-label-md">Tagihan</button>
+        <button type="button" data-nav="spp" class="nav-btn-mobile shrink-0 px-gutter-md py-2 rounded-full font-label text-label-md">Biaya Kuliah</button>
+        <button type="button" data-nav="pulsa" class="nav-btn-mobile shrink-0 px-gutter-md py-2 rounded-full font-label text-label-md">Pulsa &amp; Paket</button>
+        <button type="button" data-nav="riwayat" class="nav-btn-mobile shrink-0 px-gutter-md py-2 rounded-full font-label text-label-md">Riwayat</button>
+      </nav>
+
+      <!-- Main SPA Sections -->
+      <main class="flex-1 p-gutter-lg pb-24 max-w-7xl w-full mx-auto">
+
+        <!-- ============================================================
+             SECTION 1: DASHBOARD / BERANDA
+             ============================================================ -->
+        <section id="view-dashboard" class="spa-section flex flex-col gap-gutter-xl">
+          <!-- Baris Atas: Kartu Saldo & Promo Banner -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Kartu Saldo Simulasi -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md opacity-90 block">Saldo Dompet Simulasi</span>
+                  <div class="flex items-center gap-gutter-sm mt-gutter-xs">
+                    <p id="dashboard-balance" data-design-text-token="display-lg" class="font-headline text-display-lg tabular-nums">Rp5.000.000</p>
+                    <button id="btn-toggle-balance" type="button" aria-label="Sembunyikan atau tampilkan saldo" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/15 transition-colors">
+                      <span id="balance-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-display-lg opacity-80" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-white/20">
+                <span data-design-text-token="label-sm" class="text-label-sm opacity-90">Akun Mahasiswa • Terverifikasi</span>
+                <button id="btn-topup-saldo" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-white text-light-primary font-label text-label-md hover:opacity-95 transition-opacity">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                  <span data-design-text-token="label-md">Isi Saldo Simulasi</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Promo Banner & Ringkasan Bulan Ini -->
+            <article class="lg:col-span-7 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs max-w-prose">
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs w-fit px-gutter-sm py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">local_offer</span>
+                    Promo Mahasiswa 2026
+                  </span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                    Bebas Biaya Admin Pembayaran SPP &amp; Cicilan Semester
+                  </h2>
+                  <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                    Bayar beberapa cicilan kuliah sekaligus dengan NIM, dukung metode Virtual Account, QRIS, maupun loket teller.
+                  </p>
+                </div>
+                <button type="button" data-nav="spp" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                  <span data-design-text-token="label-lg">Cek Tagihan SPP</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Total Transaksi</span>
+                  <span id="stat-total-tx" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">0</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Total Pengeluaran</span>
+                  <span id="stat-total-spent" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp0</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Status Sistem</span>
+                  <span data-design-text-token="title-lg" class="font-headline text-title-lg text-success flex items-center gap-1">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                    Aktif
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Access Kategori Layanan -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Layanan Pembayaran Cepat</h2>
+              <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pilih kategori untuk mulai transaksi</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+              <button type="button" data-quick-cat="pln" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Listrik PLN</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tagihan pascabayar &amp; denda</span>
+                </div>
+              </button>
+
+              <button type="button" data-quick-cat="pdam" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Air PDAM</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tagihan air bersih bulanan</span>
+                </div>
+              </button>
+
+              <button type="button" data-quick-cat="internet" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">router</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Internet &amp; TV Kabel</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">IndiHome, Biznet, MyRepublic</span>
+                </div>
+              </button>
+
+              <button type="button" data-quick-cat="seminar" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">confirmation_number</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Seminar &amp; Event</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Tiket konferensi &amp; workshop</span>
+                </div>
+              </button>
+
+              <button type="button" data-nav="spp" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Biaya Kuliah / SPP</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Cicilan semester &amp; kode tagihan</span>
+                </div>
+              </button>
+
+              <button type="button" data-nav="pulsa" class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-left hover:border-light-primary transition-colors">
+                <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+                </div>
+                <div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Isi Pulsa &amp; Paket Data</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant block">Semua operator seluler Indonesia</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Transaksi Terbaru di Dashboard -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Aktivitas Terakhir</h2>
+              <button type="button" data-nav="riwayat" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Lihat Semua Riwayat</button>
+            </div>
+            <div id="dashboard-recent-list" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <!-- Diisi dinamis via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 2: BAYAR TAGIHAN UMUM (PLN, PDAM, INTERNET, SEMINAR)
+             ============================================================ -->
+        <section id="view-tagihan" class="spa-section flex flex-col gap-gutter-lg" hidden>
+          <!-- Tab Kategori Tagihan -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Kategori Tagihan">
+            <button type="button" role="tab" data-bill-cat="pln" class="bill-cat-tab inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <span>Listrik PLN</span>
+            </button>
+            <button type="button" role="tab" data-bill-cat="pdam" class="bill-cat-tab inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+              <span>PDAM</span>
+            </button>
+            <button type="button" role="tab" data-bill-cat="internet" class="bill-cat-tab inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">router</span>
+              <span>Internet</span>
+            </button>
+            <button type="button" role="tab" data-bill-cat="seminar" class="bill-cat-tab inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+              <span>Seminar / Event</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Form Cek Tagihan -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div>
+                <h2 id="bill-form-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Cek Tagihan Listrik PLN</h2>
+                <p id="bill-form-desc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Masukkan 8–12 digit ID Pelanggan PLN Anda.</p>
+              </div>
+
+              <form id="form-cek-tagihan" class="flex flex-col gap-gutter-md" novalidate>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span id="bill-input-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">ID Pelanggan</span>
+                  <input id="input-bill-id" type="text" placeholder="Contoh: 512345678901" class="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <span id="bill-input-error" role="alert" data-design-text-token="label-sm" class="text-label-sm text-light-error dark:text-dark-error hidden"></span>
+                </label>
+
+                <!-- Contoh ID Uji Coba -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Klik contoh nomor untuk uji cepat:</span>
+                  <div id="bill-sample-chips" class="flex flex-wrap gap-gutter-xs"></div>
+                </div>
+
+                <button id="btn-cek-tagihan" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                  <span data-design-text-token="label-lg">Cek Tagihan</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Panel Hasil Tagihan & Pilihan Pembayaran -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <!-- State Kosong -->
+              <div id="bill-empty-state" class="p-gutter-xl rounded-lg border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/50 dark:bg-dark-surface-container/40 text-center flex flex-col items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">fact_check</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Belum ada tagihan diperiksa</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+                  Masukkan nomor pelanggan atau pilih contoh nomor di sebelah kiri untuk melihat rincian tagihan dan metode pembayaran.
+                </p>
+              </div>
+
+              <!-- State Loading -->
+              <div id="bill-loading-state" class="p-gutter-xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-center flex flex-col items-center gap-gutter-sm" hidden>
+                <div class="w-10 h-10 rounded-full border-4 border-light-primary/25 border-t-light-primary animate-spin"></div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Memeriksa data tagihan...</p>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Menghubungi penyedia layanan</p>
+              </div>
+
+              <!-- Card Hasil Tagihan -->
+              <div id="bill-result-card" class="flex flex-col gap-gutter-lg p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant" hidden>
+                <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <div>
+                    <span id="res-bill-badge" data-design-text-token="label-md" class="inline-block px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md mb-gutter-xs">Tagihan PLN</span>
+                    <h3 id="res-bill-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">-</h3>
+                    <p id="res-bill-address" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">-</p>
+                  </div>
+                  <div class="text-right">
+                    <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Jatuh Tempo</span>
+                    <span id="res-bill-due" data-design-text-token="label-lg" class="font-label text-label-lg text-warning">-</span>
+                  </div>
+                </div>
+
+                <!-- Rincian Nominal -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Nomor Pelanggan / Ref</span>
+                    <span id="res-bill-id" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">-</span>
+                  </div>
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Periode / Keterangan</span>
+                    <span id="res-bill-period" class="text-light-on-surface dark:text-dark-on-surface">-</span>
+                  </div>
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan Pokok</span>
+                    <span id="res-bill-base" class="font-mono text-mono-md tabular-nums">-</span>
+                  </div>
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Denda Keterlambatan</span>
+                    <span id="res-bill-fine" class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error">Rp0</span>
+                  </div>
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Biaya Admin</span>
+                    <span id="res-bill-admin" class="font-mono text-mono-md tabular-nums">Rp2.500</span>
+                  </div>
+                  <div class="flex justify-between items-center pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Total Pembayaran</span>
+                    <span id="res-bill-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">Rp0</span>
+                  </div>
+                </div>
+
+                <!-- Pilihan 3 Metode Pembayaran -->
+                <div id="bill-payment-methods-container" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <!-- Dirender dinamis oleh komponen PaymentSelector -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 3: BIAYA KULIAH / SPP (FITUR UNGGULAN)
+             ============================================================ -->
+        <section id="view-spp" class="spa-section flex flex-col gap-gutter-lg" hidden>
+          <!-- Mode Toggle: Cek via NIM vs Cek via Kode Tagihan -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="btn-spp-mode-nim" class="spp-mode-btn px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+                Cek Cicilan via NIM
+              </button>
+              <button type="button" id="btn-spp-mode-kode" class="spp-mode-btn px-gutter-md py-2.5 rounded-full font-label text-label-lg border transition-colors">
+                Cek via No. Tagihan
+              </button>
+            </div>
+            <span data-design-text-token="label-md" class="px-gutter-md py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+              Gratis Biaya Admin Khusus Mahasiswa
+            </span>
+          </div>
+
+          <!-- MODE 1: INPUT NIM & DAFTAR CICILAN -->
+          <div id="spp-panel-nim" class="flex flex-col gap-gutter-lg">
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <form id="form-cek-nim" class="flex flex-col md:flex-row md:items-end gap-gutter-md" novalidate>
+                <label class="flex-1 flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nomor Induk Mahasiswa (NIM)</span>
+                  <input id="input-nim" type="text" inputmode="numeric" placeholder="Masukkan 12 digit NIM (contoh: 202310001001)" class="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <span id="nim-error" role="alert" data-design-text-token="label-sm" class="text-label-sm text-light-error dark:text-dark-error hidden"></span>
+                </label>
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                  <span data-design-text-token="label-lg">Lihat Tagihan Semester</span>
+                </button>
+              </form>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs mt-gutter-md">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Contoh NIM terdaftar:</span>
+                <button type="button" data-sample-nim="202310001001" class="sample-nim-btn px-gutter-sm py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container">202310001001 (Informatika)</button>
+                <button type="button" data-sample-nim="202410002005" class="sample-nim-btn px-gutter-sm py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container">202410002005 (Sistem Informasi)</button>
+                <button type="button" data-sample-nim="202510003009" class="sample-nim-btn px-gutter-sm py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container">202510003009 (Manajemen)</button>
+              </div>
+            </div>
+
+            <!-- Loading NIM -->
+            <div id="spp-loading" class="p-gutter-xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-center flex flex-col items-center gap-gutter-sm" hidden>
+              <div class="w-10 h-10 rounded-full border-4 border-light-primary/25 border-t-light-primary animate-spin"></div>
+              <p class="font-title text-title-md">Memuat rincian cicilan semester...</p>
+            </div>
+
+            <!-- Hasil Daftar Cicilan NIM -->
+            <div id="spp-result-container" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" hidden>
+              <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <!-- Info Mahasiswa -->
+                <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div>
+                    <h3 id="spp-student-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">-</h3>
+                    <p id="spp-student-meta" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">-</p>
+                  </div>
+                  <button type="button" id="btn-spp-select-all" class="px-gutter-md py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90">
+                    Pilih Semua Belum Lunas
+                  </button>
+                </div>
+
+                <!-- Tabel Cicilan (data-component-id="table-selectable") -->
+                <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-x-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                        <th scope="col" class="px-gutter-md py-3 w-10"><span class="sr-only">Pilih</span></th>
+                        <th scope="col" class="px-gutter-md py-3 w-12"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No</span></th>
+                        <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Deskripsi Tagihan</span></th>
+                        <th scope="col" class="px-gutter-md py-3 text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Jumlah</span></th>
+                        <th scope="col" class="px-gutter-md py-3 text-center"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="spp-installments-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                      <!-- Diisi dinamis -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Ringkasan & Pembayaran SPP -->
+              <div class="lg:col-span-4 flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Ringkasan Pembayaran</h3>
+                <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex justify-between text-body-md">
+                    <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Item Dipilih</span>
+                    <span id="spp-selected-count" class="font-label text-label-lg tabular-nums">0 cicilan</span>
+                  </div>
+                  <div class="flex justify-between items-center mt-gutter-xs">
+                    <span class="font-title text-title-md">Total Bayar</span>
+                    <span id="spp-selected-total" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">Rp0</span>
+                  </div>
+                </div>
+                <div id="spp-payment-methods-container" class="flex flex-col gap-gutter-md"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 2: INPUT NO TAGIHAN (KODE TAGIHAN) -->
+          <div id="spp-panel-kode" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" hidden>
+            <div class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Cek Berdasarkan Kode Tagihan</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Masukkan 15 digit nomor tagihan akademik (contoh: UTS, UAS, Praktikum).</p>
+              </div>
+              <form id="form-cek-kode-spp" class="flex flex-col gap-gutter-md" novalidate>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Nomor Tagihan</span>
+                  <input id="input-kode-spp" type="text" inputmode="numeric" placeholder="Contoh: 986248962486438" class="w-full px-gutter-md py-3 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <span id="kode-spp-error" role="alert" class="text-label-sm text-light-error dark:text-dark-error hidden"></span>
+                </label>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" data-sample-kode="986248962486438" class="sample-kode-btn px-gutter-sm py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm hover:bg-light-secondary-container">986248962486438 (UTS)</button>
+                  <button type="button" data-sample-kode="986248962486990" class="sample-kode-btn px-gutter-sm py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm hover:bg-light-secondary-container">986248962486990 (UAS)</button>
+                </div>
+                <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                  <span>Cek Kode Tagihan</span>
+                </button>
+              </form>
+            </div>
+
+            <div id="kode-spp-result" class="lg:col-span-7 p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md" hidden>
+              <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <div>
+                  <span id="kode-res-code" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary block mb-1">-</span>
+                  <h4 id="kode-res-title" class="font-headline text-headline-md">-</h4>
+                  <p id="kode-res-semester" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">-</p>
+                </div>
+                <span id="kode-res-status" class="px-gutter-md py-1 rounded-full font-label text-label-md">-</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-title text-title-md">Nominal Tagihan</span>
+                <span id="kode-res-amount" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">Rp0</span>
+              </div>
+              <div id="kode-spp-payment-methods" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 4: ISI PULSA & PAKET DATA
+             ============================================================ -->
+        <section id="view-pulsa" class="spa-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" hidden>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <!-- Input Nomor HP -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nomor Handphone</span>
+                <span id="pulsa-detected-provider" class="text-label-md font-label text-light-primary dark:text-dark-primary"></span>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-lg" aria-hidden="true">smartphone</span>
+                <input id="input-phone" type="tel" inputmode="numeric" placeholder="081234567890 (10–13 digit)" class="w-full pl-10 pr-gutter-md py-3 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </div>
+              <span id="phone-error" role="alert" class="text-label-sm text-light-error dark:text-dark-error hidden"></span>
+            </label>
+
+            <!-- Grid 6 Provider -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Pilih Operator Seluler</span>
+              <div id="provider-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                <!-- Diisi dinamis oleh JS -->
+              </div>
+            </div>
+
+            <!-- Toggle Pulsa / Paket Data -->
+            <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <button type="button" id="tab-produk-pulsa" class="pulsa-type-tab px-gutter-md py-2 rounded-md font-label text-label-lg">Pulsa Reguler</button>
+              <button type="button" id="tab-produk-data" class="pulsa-type-tab px-gutter-md py-2 rounded-md font-label text-label-lg">Paket Data</button>
+            </div>
+
+            <!-- Grid Nominal Pulsa -->
+            <div id="panel-nominal-pulsa" class="flex flex-col gap-gutter-md">
+              <div id="pulsa-nominal-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Atau masukkan nominal custom (kelipatan Rp1.000, min Rp5.000)</span>
+                <input id="input-pulsa-custom" type="number" min="5000" max="1000000" step="1000" placeholder="Contoh: 75000" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md">
+              </label>
+            </div>
+
+            <!-- Grid Paket Data -->
+            <div id="panel-paket-data" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" hidden></div>
+          </div>
+
+          <!-- Preview Pembelian & Metode Bayar -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Ringkasan Pembelian</h3>
+            <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Nomor Tujuan</span>
+                <span id="prev-pulsa-phone" class="font-mono text-mono-md">-</span>
+              </div>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Operator</span>
+                <span id="prev-pulsa-provider" class="font-label text-label-lg">-</span>
+              </div>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Produk / Nominal</span>
+                <span id="prev-pulsa-item" class="font-label text-label-lg text-right">-</span>
+              </div>
+              <div class="flex justify-between text-body-md">
+                <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Biaya Admin</span>
+                <span class="font-mono text-mono-md tabular-nums">Rp1.500</span>
+              </div>
+              <div class="flex justify-between items-center pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-title text-title-md">Total Bayar</span>
+                <span id="prev-pulsa-total" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">Rp0</span>
+              </div>
+            </div>
+            <div id="pulsa-payment-methods-container" class="flex flex-col gap-gutter-md"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 5: RIWAYAT TRANSAKSI (LOCALSTORAGE + CHART.JS)
+             ============================================================ -->
+        <section id="view-riwayat" class="spa-section flex flex-col gap-gutter-lg" hidden>
+          <!-- Statistik Pengeluaran & Filter -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Statistik Pengeluaran</h3>
+              <div class="h-48 flex items-center justify-center">
+                <canvas id="spending-chart" aria-label="Grafik pengeluaran per kategori"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg">Filter &amp; Pencarian Riwayat</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md">Cari Transaksi</span>
+                    <input id="history-search" type="search" placeholder="Cari ID, nama, atau layanan..." class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md">Kategori</span>
+                    <select id="history-filter-cat" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+                      <option value="all">Semua Kategori</option>
+                      <option value="Tagihan">Tagihan Umum</option>
+                      <option value="SPP">Biaya Kuliah / SPP</option>
+                      <option value="Pulsa">Pulsa &amp; Paket Data</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span id="history-count-label" class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Menampilkan 0 transaksi</span>
+                <button id="btn-clear-history" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-light-error-container text-light-on-error-container font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+                  <span>Hapus Semua Riwayat</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Riwayat Transaksi -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ID &amp; Waktu</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Layanan</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tujuan / Pelanggan</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Metode</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Total</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <!-- Diisi dinamis -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 6: BANTUAN & FAQ (OPSIONAL NILAI TAMBAH)
+             ============================================================ -->
+        <section id="view-bantuan" class="spa-section flex flex-col gap-gutter-lg max-w-4xl" hidden>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <details class="py-gutter-md" open>
+                <summary class="font-title text-title-md cursor-pointer">Apakah transaksi di BayarKita menggunakan uang sungguhan?</summary>
+                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Tidak. BayarKita adalah aplikasi simulasi frontend sepenuhnya (client-side). Seluruh data transaksi, saldo, dan status cicilan SPP disimpan sementara di LocalStorage peramban Anda.</p>
+              </details>
+              <details class="py-gutter-md">
+                <summary class="font-title text-title-md cursor-pointer">Bagaimana cara mencoba fitur pembayaran tagihan SPP?</summary>
+                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Masuk ke menu <strong>Biaya Kuliah / SPP</strong>, lalu masukkan salah satu NIM contoh seperti <code class="font-mono">202310001001</code> atau gunakan mode <strong>Cek via No. Tagihan</strong> dengan kode <code class="font-mono">986248962486438</code>.</p>
+              </details>
+              <details class="py-gutter-md">
+                <summary class="font-title text-title-md cursor-pointer">Apakah struk pembayaran bisa dicetak atau diunduh?</summary>
+                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Ya. Setelah pembayaran berhasil, Anda dapat menekan tombol <strong>Cetak Struk</strong> (menggunakan <code class="font-mono">window.print()</code>) atau <strong>Unduh PDF</strong> (menggunakan jsPDF).</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SECTION 7: PROFIL AKUN SIMULASI (OPSIONAL NILAI TAMBAH)
+             ============================================================ -->
+        <section id="view-profil" class="spa-section max-w-2xl" hidden>
+          <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-lg">RP</div>
+              <div>
+                <h2 id="profile-display-name" class="font-headline text-headline-md">Raka Pratama</h2>
+                <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">NIM: 202310001001 • Teknik Informatika</p>
+              </div>
+            </div>
+            <form id="form-profil" class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Nama Pengguna (Simulasi)</span>
+                <input id="input-profile-name" type="text" value="Raka Pratama" class="px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Email</span>
+                <input id="input-profile-email" type="email" value="raka.pratama@mahasiswa.ac.id" class="px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+              </label>
+              <button type="submit" class="w-fit px-gutter-lg py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+                Simpan Profil
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL BUKTI PEMBAYARAN / STRUK DIGITAL
+       ============================================================ -->
+  <dialog id="modal-receipt" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg max-w-md w-full shadow-xl backdrop:bg-black/60">
+    <div id="receipt-printable" class="flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-title-lg">Pembayaran Berhasil</h2>
+            <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Struk Transaksi BayarKita</p>
+          </div>
+        </div>
+        <button id="btn-close-receipt" type="button" aria-label="Tutup struk" class="no-print w-8 h-8 rounded-full flex items-center justify-center hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="receipt-body" class="py-gutter-md border-y border-dashed border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm text-body-md">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <footer class="no-print flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="btn-print-receipt" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          <span>Cetak Struk</span>
+        </button>
+        <button id="btn-pdf-receipt" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span>Unduh PDF</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       MODAL KONFIRMASI HAPUS RIWAYAT
+       ============================================================ -->
+  <dialog id="modal-confirm-clear" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg max-w-sm w-full shadow-xl backdrop:bg-black/60">
+    <h2 class="font-headline text-title-lg mb-gutter-xs">Hapus Semua Riwayat?</h2>
+    <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-lg">
+      Seluruh catatan transaksi yang tersimpan di peramban akan dihapus permanen.
+    </p>
+    <div class="flex items-center justify-end gap-gutter-sm">
+      <button id="btn-cancel-clear" type="button" class="px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg">Batal</button>
+      <button id="btn-confirm-clear" type="button" class="px-gutter-md py-2 rounded-md bg-light-error text-light-on-error font-label text-label-lg">Hapus Semua</button>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       MODAL LOADING PEMBAYARAN
+       ============================================================ -->
+  <dialog id="modal-processing" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl max-w-xs w-full text-center shadow-xl backdrop:bg-black/60">
+    <div class="flex flex-col items-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full border-4 border-light-primary/25 border-t-light-primary animate-spin"></div>
+      <div>
+        <h3 class="font-headline text-title-lg">Memproses pembayaran...</h3>
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Mohon tunggu sebentar</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT MODULAR (DATA, STATE, VALIDASI, RENDER)
+       ============================================================ -->
+  <script src="app.js"></script>
+
+
+</body></html>

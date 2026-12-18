@@ -1,0 +1,224 @@
+.material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #receipt-printable, #receipt-printable * { visibility: visible !important; }
+      #receipt-printable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        color: #181C1C !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+
+/* ==========================================================
+   BAYARKITA — DESKTOP POLISH & ACCESSIBILITY
+   Fokus tampilan desktop untuk NIM ganjil.
+   ========================================================== */
+:root {
+  /* CSS Custom Properties / design tokens */
+  --bk-brand: #006f65;
+  --bk-brand-dark: #005c55;
+  --bk-focus-ring: rgba(0, 111, 101, .28);
+  --bk-border-soft: rgba(0, 92, 85, .14);
+  --bk-shadow-dialog: 0 24px 70px rgba(15, 35, 33, .22);
+  --bk-radius-card: 18px;
+
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--bk-focus-ring);
+  outline-offset: 2px;
+}
+
+button {
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+dialog {
+  max-width: min(94vw, 680px);
+  max-height: 88vh;
+  overflow: auto;
+  border: 1px solid var(--bk-border-soft);
+  border-radius: var(--bk-radius-card);
+  box-shadow: var(--bk-shadow-dialog);
+}
+
+dialog::backdrop {
+  background: rgba(13, 31, 29, .48);
+  backdrop-filter: blur(3px);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#toast-container {
+  z-index: 100;
+}
+
+#receipt-printable {
+  background: #fff;
+}
+
+@media (min-width: 1024px) {
+  main {
+    min-width: 0;
+  }
+
+  .desktop-content,
+  main > section {
+    min-width: 0;
+  }
+
+  main table {
+    width: 100%;
+  }
+
+  main th {
+    white-space: nowrap;
+  }
+
+  #dashboard-recent-list > div {
+    transition: background-color .18s ease;
+  }
+
+  #dashboard-recent-list > div:hover {
+    background: color-mix(in srgb, var(--bk-brand-dark) 3.5%, transparent);
+  }
+
+  .bill-cat-tab,
+  .spp-mode-btn,
+  .pulsa-type-tab {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  dialog {
+    width: calc(100vw - 24px);
+    max-width: none;
+    margin: auto 12px;
+  }
+
+  #history-tbody td {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+}
+
+
+/* ==========================================================
+   CSS3 LAYOUT UTILITIES — Flexbox & CSS Grid
+   Tailwind utility classes already used in index.html also
+   generate Flexbox/Grid layouts; these reusable classes make
+   the native CSS3 techniques explicit in styles.css.
+   ========================================================== */
+.bk-flex {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bk-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bk-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.bk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bk-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 767px) {
+  .bk-flex,
+  .bk-flex-between {
+    flex-wrap: wrap;
+  }
+
+  .bk-grid-2,
+  .bk-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
