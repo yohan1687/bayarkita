@@ -40,7 +40,9 @@ BayarKita adalah aplikasi web frontend untuk simulasi pembayaran berbagai layana
 ![BayarKita Mobile](screenshots/screenshot-mobile.webp)
 
 ## Link Demo
-Belum di-deploy. Jika aplikasi sudah dipublikasikan melalui GitHub Pages atau Netlify, tambahkan URL demo aktif di sini.
+Aplikasi BayarKita dapat diakses melalui link berikut:
+
+https://yohan1687.github.io/bayarkita/
 
 ## Video Demo (Opsional, 2–5 Menit)
 Video demo dapat memperlihatkan dashboard, pemeriksaan tagihan, simulasi pembayaran SPP, pembelian pulsa/paket data, serta riwayat transaksi.
