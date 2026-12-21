@@ -47,7 +47,7 @@ https://yohan1687.github.io/bayarkita/
 ## Video Demo (Opsional, 2–5 Menit)
 Video demo dapat memperlihatkan dashboard, pemeriksaan tagihan, simulasi pembayaran SPP, pembelian pulsa/paket data, serta riwayat transaksi.
 
-- **Link video:** Tambahkan tautan setelah video diunggah.
+- **Link video:** https://drive.google.com/file/d/1i-M_O86tGaqDr-PlgRxiYXjPep34ZiEy/view?usp=sharing
 
 ## Catatan
 - BayarKita merupakan simulasi frontend. Aplikasi tidak memproses pembayaran uang sungguhan dan tidak terhubung ke bank atau penyedia layanan.
